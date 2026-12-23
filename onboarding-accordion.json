@@ -1,0 +1,257 @@
+{
+    "id": "onboarding-accordion",
+    "version": 4,
+    "lang": "ko",
+    "title": "Accordion 온보딩",
+    "description": "Accordion 을 그리고 펼침 방식을 정한 뒤, Script 로 FAQ 항목을 넣고 모두 펼치기·접기와 상태 변화 이벤트를 다룹니다.",
+    "category": "온보딩/신규컴포넌트",
+    "docs": {
+        "d1": {
+            "name": "",
+            "kind": "form"
+        },
+        "d2": {
+            "name": "typedefinition.xml",
+            "kind": "xml"
+        }
+    },
+    "steps": [
+        {
+            "title": "Accordion 알아보기",
+            "body": "Accordion 은 항목을 세로로 쌓고, 머리글을 누르면 그 아래 내용(Form)이 펼쳐지는 컴포넌트입니다. 항목마다 Div 처럼 별도 화면(url)을 담습니다. FAQ, 단계별 입력, 설정 그룹처럼 접었다 펼치는 화면에 씁니다.",
+            "guide": {}
+        },
+        {
+            "title": "TypeDefinition 에 Accordion 등록",
+            "body": "프로젝트의 TypeDefinition 에 등록된 컴포넌트만 팔레트에 보입니다. 새 프로젝트에는 Accordion 등록이 없어 먼저 등록합니다. 이미 등록돼 있으면 이 단계는 저절로 넘어갑니다.",
+            "hint": "TypeDefinition 편집기의 Objects 검색창에 Accordion 입력 후 + 를 누르고 저장(Ctrl+S)하세요.",
+            "doc": "d2",
+            "check": {
+                "xmlHas": {
+                    "at": [
+                        "TypeDefinition:0",
+                        "Components:0",
+                        "Component[id=Accordion]"
+                    ]
+                }
+            },
+            "do": {
+                "xmlInsert": {
+                    "into": [
+                        "TypeDefinition:0",
+                        "Components:0"
+                    ],
+                    "xml": "<Component type=\"JavaScript\" id=\"Accordion\" classname=\"nexacro.Accordion\"/>"
+                }
+            }
+        },
+        {
+            "title": "Accordion 그리기",
+            "use": "draw",
+            "tag": "Accordion",
+            "as": "acc",
+            "left": 20,
+            "top": 20,
+            "width": 320,
+            "height": 300
+        },
+        {
+            "title": "Accordion 이름 붙이기",
+            "use": "set-property",
+            "ref": "$acc",
+            "name": "id",
+            "value": "accFaq"
+        },
+        {
+            "title": "여러 항목 펼치기 켜기",
+            "body": "multiexpand 가 false 면 하나만 펼쳐지고 나머지는 접힙니다. 뒤에서 모두 펼치기를 쓰려고 true 로 둡니다.",
+            "use": "set-property",
+            "ref": "$acc",
+            "name": "multiexpand",
+            "value": "true",
+            "pick": true
+        },
+        {
+            "title": "내용 높이에 맞추기",
+            "body": "fittocontents 를 height 로 두면 펼친 내용에 맞춰 Accordion 높이가 바뀝니다.",
+            "use": "set-property",
+            "ref": "$acc",
+            "name": "fittocontents",
+            "value": "height",
+            "pick": true
+        },
+        {
+            "title": "항목 구성 방법",
+            "body": "항목(AccordionItem)마다 headertext(머리글), url(펼쳤을 때 보일 화면), expanded(처음에 펼침)를 정합니다. Items 편집기에서 정하고, 빌드에 따라 편집기가 없으면 Script 의 setContents 나 insertItem 으로 구성합니다. 이 실습은 setContents 로 항목을 만듭니다.",
+            "guide": {}
+        },
+        {
+            "title": "Form 의 onload 함수 만들기",
+            "use": "add-event",
+            "ref": "@form",
+            "name": "onload",
+            "value": "{@form}_onload"
+        },
+        {
+            "title": "FAQ 항목 넣기",
+            "body": "setContents 로 항목 세 개를 한 번에 만듭니다. url 의 화면(Faq::Q1.xfdl 등)은 프로젝트에 맞게 바꿉니다. multiexpand 가 false 면 expanded 가 여러 개여도 첫 항목만 펼쳐지고, 접힌 항목의 화면은 처음 펼칠 때 불러옵니다.",
+            "check": {
+                "textHas": {
+                    "slice": 0,
+                    "code": "js",
+                    "text": "this.{@form}_onload=function(obj:nexacro.Form,e:nexacro.LoadEventInfo){this.accFaq.setContents(\"<AccordionItems>\"+\"<AccordionItemid='q1'headertext='비밀번호를잊었어요'url='Faq::Q1.xfdl'expanded='true'/>\"+\"<AccordionItemid='q2'headertext='인증서는어떻게갱신하나요'url='Faq::Q2.xfdl'/>\"+\"<AccordionItemid='q3'headertext='문의는어디로하나요'url='Faq::Q3.xfdl'/>\"+\"</AccordionItems>\");};"
+                }
+            },
+            "do": {
+                "textReplace": {
+                    "slice": 0,
+                    "anchor": "",
+                    "before": "",
+                    "after": "this.{@form}_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)\n{\n\tthis.accFaq.setContents(\n\t\t\"<AccordionItems>\" +\n\t\t\"  <AccordionItem id='q1' headertext='비밀번호를 잊었어요' url='Faq::Q1.xfdl' expanded='true'/>\" +\n\t\t\"  <AccordionItem id='q2' headertext='인증서는 어떻게 갱신하나요' url='Faq::Q2.xfdl'/>\" +\n\t\t\"  <AccordionItem id='q3' headertext='문의는 어디로 하나요' url='Faq::Q3.xfdl'/>\" +\n\t\t\"</AccordionItems>\");\n};"
+                }
+            }
+        },
+        {
+            "title": "모두 펼치기 Button 그리기",
+            "use": "draw",
+            "tag": "Button",
+            "as": "btnExp",
+            "left": 420,
+            "top": 20,
+            "width": 120,
+            "height": 32
+        },
+        {
+            "title": "모두 펼치기 Button 글자 넣기",
+            "use": "set-property",
+            "ref": "$btnExp",
+            "name": "text",
+            "value": "모두 펼치기"
+        },
+        {
+            "title": "모두 펼치기 Button 이름 붙이기",
+            "use": "set-property",
+            "ref": "$btnExp",
+            "name": "id",
+            "value": "btnExpandAll"
+        },
+        {
+            "title": "모두 펼치기 onclick 함수 만들기",
+            "use": "add-event",
+            "ref": "$btnExp",
+            "name": "onclick",
+            "value": "btnExpandAll_onclick"
+        },
+        {
+            "title": "모든 항목 펼치기",
+            "body": "expandAll() 은 multiexpand 가 true 일 때 의미가 있습니다.",
+            "check": {
+                "textHas": {
+                    "slice": 0,
+                    "code": "js",
+                    "text": "this.btnExpandAll_onclick=function(obj:nexacro.Button,e:nexacro.ClickEventInfo){this.accFaq.expandAll();};"
+                }
+            },
+            "do": {
+                "textReplace": {
+                    "slice": 0,
+                    "anchor": "",
+                    "before": "",
+                    "after": "this.btnExpandAll_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)\n{\n\tthis.accFaq.expandAll();\n};"
+                }
+            }
+        },
+        {
+            "title": "모두 접기 Button 그리기",
+            "use": "draw",
+            "tag": "Button",
+            "as": "btnCol",
+            "left": 420,
+            "top": 60,
+            "width": 120,
+            "height": 32
+        },
+        {
+            "title": "모두 접기 Button 글자 넣기",
+            "use": "set-property",
+            "ref": "$btnCol",
+            "name": "text",
+            "value": "모두 접기"
+        },
+        {
+            "title": "모두 접기 Button 이름 붙이기",
+            "use": "set-property",
+            "ref": "$btnCol",
+            "name": "id",
+            "value": "btnCollapseAll"
+        },
+        {
+            "title": "모두 접기 onclick 함수 만들기",
+            "use": "add-event",
+            "ref": "$btnCol",
+            "name": "onclick",
+            "value": "btnCollapseAll_onclick"
+        },
+        {
+            "title": "모든 항목 접기",
+            "body": "collapseAll() 로 모든 항목을 접습니다.",
+            "check": {
+                "textHas": {
+                    "slice": 0,
+                    "code": "js",
+                    "text": "this.btnCollapseAll_onclick=function(obj:nexacro.Button,e:nexacro.ClickEventInfo){this.accFaq.collapseAll();};"
+                }
+            },
+            "do": {
+                "textReplace": {
+                    "slice": 0,
+                    "anchor": "",
+                    "before": "",
+                    "after": "this.btnCollapseAll_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)\n{\n\tthis.accFaq.collapseAll();\n};"
+                }
+            }
+        },
+        {
+            "title": "onstatuschanged 함수 만들기",
+            "body": "항목의 펼침 상태가 바뀐 뒤에 불리고 prestatus·poststatus·index 를 받습니다.",
+            "use": "add-event",
+            "ref": "$acc",
+            "name": "onstatuschanged",
+            "value": "accFaq_onstatuschanged"
+        },
+        {
+            "title": "바뀐 상태 남기기",
+            "body": "상태 값 문자열은 매뉴얼로 확인하라고 되어 있습니다. 실행해서 trace 로 어떤 값이 오는지 직접 봅니다.",
+            "check": {
+                "textHas": {
+                    "slice": 0,
+                    "code": "js",
+                    "text": "this.accFaq_onstatuschanged=function(obj:nexacro.Accordion,e:nexacro.AccordionStatusChangeEventInfo){trace(e.index+\":\"+e.prestatus+\"->\"+e.poststatus);};"
+                }
+            },
+            "do": {
+                "textReplace": {
+                    "slice": 0,
+                    "anchor": "",
+                    "before": "",
+                    "after": "this.accFaq_onstatuschanged = function(obj:nexacro.Accordion,e:nexacro.AccordionStatusChangeEventInfo)\n{\n\ttrace(e.index + \" : \" + e.prestatus + \" -> \" + e.poststatus);\n};"
+                }
+            }
+        },
+        {
+            "title": "머리글을 누르면 일어나는 일",
+            "body": "머리글을 누르면 onitemheaderclick, 이어서 canstatuschange 가 불립니다. canstatuschange 에서 false 를 돌려주면 펼침·접힘이 취소됩니다. 단계별 입력이라면 이전 항목 화면(obj.items[e.index - 1].form)을 검증하고, 통과하지 못하면 false 를 돌려줍니다. 그다음 multiexpand 에 따라 펼치고 onstatuschanged 가 불립니다.",
+            "guide": {}
+        },
+        {
+            "title": "더 알아두기",
+            "body": "insertItem(id, index, url, headertext) 로 실행 중에 항목을 더할 수 있습니다. 항목은 Div 를 이어받으므로 item.form 으로 안쪽 화면에 접근합니다. 내용 화면에는 고정 높이를 크게 잡지 않습니다. Accordion 안 스크롤이 끝까지 가면 바깥 화면이 이어서 스크롤되니, 막으려면 scrollpropagation 을 none 으로 둡니다. 화면 낭독기를 위해 headertext 는 비워 두지 않습니다.",
+            "guide": {}
+        },
+        {
+            "title": "정리",
+            "body": "Accordion 은 multiexpand 로 하나만 펼칠지 여러 개 펼칠지 정하고, 항목은 Items 편집기나 setContents·insertItem 으로 구성합니다. 펼침 상태 변화는 canstatuschange(취소 가능)와 onstatuschanged 로 다룹니다.",
+            "guide": {}
+        }
+    ]
+}

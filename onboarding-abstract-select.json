@@ -1,0 +1,407 @@
+{
+    "id": "onboarding-abstract-select",
+    "version": 4,
+    "lang": "ko",
+    "title": "AbstractSelectOne·AbstractSelectAny 온보딩",
+    "description": "Dataset 목록을 AbstractSelectOne(하나 고르기)·AbstractSelectAny(여러 개 고르기)에 연결하고, controltype 의 자동 전환과 고정을 해 봅니다.",
+    "category": "온보딩/신규컴포넌트",
+    "docs": {
+        "d1": {
+            "name": "",
+            "kind": "form"
+        },
+        "d2": {
+            "name": "typedefinition.xml",
+            "kind": "xml"
+        }
+    },
+    "steps": [
+        {
+            "title": "AbstractSelectOne·AbstractSelectAny 알아보기",
+            "body": "AbstractSelectOne 은 「하나 고르기」, AbstractSelectAny 는 「여러 개 고르기」라는 뜻만 정하고, 실제 모양(Combo·Radio·ListBox, MultiCombo·CheckBoxSet·ListBox)은 컴포넌트 크기와 데이터 건수에 맞춰 바뀌는 컴포넌트입니다. 화면 크기가 달라져도 Script 와 바인딩은 바꾸지 않아도 됩니다.",
+            "guide": {}
+        },
+        {
+            "title": "TypeDefinition 에 AbstractSelectOne 등록",
+            "body": "프로젝트의 TypeDefinition 에 등록된 컴포넌트만 팔레트에 보입니다. 새 프로젝트에는 AbstractSelectOne 등록이 없어 먼저 등록합니다. 이미 등록돼 있으면 이 단계는 저절로 넘어갑니다.",
+            "hint": "TypeDefinition 편집기의 Objects 검색창에 AbstractSelectOne 입력 후 + 를 누르고 저장(Ctrl+S)하세요.",
+            "doc": "d2",
+            "check": {
+                "xmlHas": {
+                    "at": [
+                        "TypeDefinition:0",
+                        "Components:0",
+                        "Component[id=AbstractSelectOne]"
+                    ]
+                }
+            },
+            "do": {
+                "xmlInsert": {
+                    "into": [
+                        "TypeDefinition:0",
+                        "Components:0"
+                    ],
+                    "xml": "<Component type=\"JavaScript\" id=\"AbstractSelectOne\" classname=\"nexacro.AbstractSelectOne\"/>"
+                }
+            }
+        },
+        {
+            "title": "TypeDefinition 에 AbstractSelectAny 등록",
+            "body": "프로젝트의 TypeDefinition 에 등록된 컴포넌트만 팔레트에 보입니다. 새 프로젝트에는 AbstractSelectAny 등록이 없어 먼저 등록합니다. 이미 등록돼 있으면 이 단계는 저절로 넘어갑니다.",
+            "hint": "TypeDefinition 편집기의 Objects 검색창에 AbstractSelectAny 입력 후 + 를 누르고 저장(Ctrl+S)하세요.",
+            "doc": "d2",
+            "check": {
+                "xmlHas": {
+                    "at": [
+                        "TypeDefinition:0",
+                        "Components:0",
+                        "Component[id=AbstractSelectAny]"
+                    ]
+                }
+            },
+            "do": {
+                "xmlInsert": {
+                    "into": [
+                        "TypeDefinition:0",
+                        "Components:0"
+                    ],
+                    "xml": "<Component type=\"JavaScript\" id=\"AbstractSelectAny\" classname=\"nexacro.AbstractSelectAny\"/>"
+                }
+            }
+        },
+        {
+            "title": "성별 Dataset 추가",
+            "body": "AbstractSelectOne 에 보여 줄 목록입니다.",
+            "use": "add-object",
+            "tag": "Dataset",
+            "as": "dsG"
+        },
+        {
+            "title": "성별 Dataset 이름 붙이기",
+            "use": "set-property",
+            "ref": "$dsG",
+            "name": "id",
+            "value": "dsGender"
+        },
+        {
+            "title": "성별 CD Column 추가",
+            "use": "grid-add",
+            "of": "$dsG",
+            "grid": "columns"
+        },
+        {
+            "title": "성별 Column 이름 CD",
+            "use": "grid-set",
+            "of": "$dsG",
+            "grid": "columns",
+            "column": "id",
+            "value": "CD"
+        },
+        {
+            "title": "성별 NM Column 추가",
+            "use": "grid-add",
+            "of": "$dsG",
+            "grid": "columns"
+        },
+        {
+            "title": "성별 Column 이름 NM",
+            "use": "grid-set",
+            "of": "$dsG",
+            "grid": "columns",
+            "column": "id",
+            "value": "NM"
+        },
+        {
+            "title": "성별 첫 Row 추가",
+            "use": "grid-add",
+            "of": "$dsG",
+            "grid": "rows"
+        },
+        {
+            "title": "CD 값 M",
+            "use": "grid-set",
+            "of": "$dsG",
+            "grid": "rows",
+            "column": "CD",
+            "value": "M"
+        },
+        {
+            "title": "NM 값 남",
+            "use": "grid-set",
+            "of": "$dsG",
+            "grid": "rows",
+            "column": "NM",
+            "value": "남"
+        },
+        {
+            "title": "성별 둘째 Row 추가",
+            "use": "grid-add",
+            "of": "$dsG",
+            "grid": "rows"
+        },
+        {
+            "title": "CD 값 F",
+            "use": "grid-set",
+            "of": "$dsG",
+            "grid": "rows",
+            "column": "CD",
+            "value": "F"
+        },
+        {
+            "title": "NM 값 여",
+            "use": "grid-set",
+            "of": "$dsG",
+            "grid": "rows",
+            "column": "NM",
+            "value": "여"
+        },
+        {
+            "title": "AbstractSelectOne 그리기",
+            "use": "draw",
+            "tag": "AbstractSelectOne",
+            "as": "aso",
+            "left": 120,
+            "top": 20,
+            "width": 300,
+            "height": 32
+        },
+        {
+            "title": "AbstractSelectOne 이름 붙이기",
+            "use": "set-property",
+            "ref": "$aso",
+            "name": "id",
+            "value": "asoGender"
+        },
+        {
+            "title": "목록 Dataset 연결",
+            "body": "innerdataset 은 목록으로 쓸 Dataset 입니다.",
+            "use": "set-property",
+            "ref": "$aso",
+            "name": "innerdataset",
+            "value": "$dsG",
+            "pick": true
+        },
+        {
+            "title": "codecolumn 정하기",
+            "body": "고른 항목의 value 가 되는 Column 입니다.",
+            "use": "set-property",
+            "ref": "$aso",
+            "name": "codecolumn",
+            "value": "CD",
+            "pick": true
+        },
+        {
+            "title": "datacolumn 정하기",
+            "body": "화면에 글자로 보이는 Column 입니다.",
+            "use": "set-property",
+            "ref": "$aso",
+            "name": "datacolumn",
+            "value": "NM",
+            "pick": true
+        },
+        {
+            "title": "폭을 줄여 auto 보기",
+            "body": "controltype 은 기본이 auto 라 크기와 데이터 건수로 표시 컨트롤이 정해집니다. 폭(width)을 120 으로 줄인 뒤 QuickView 로 실행해 모양이 바뀌는지 봅니다. 정확한 전환 기준은 매뉴얼로 확인합니다.",
+            "use": "set-property",
+            "ref": "$aso",
+            "name": "width",
+            "value": "120"
+        },
+        {
+            "title": "Radio 로 고정하기",
+            "body": "모양이 꼭 정해져야 하면 controltype 을 지정합니다. 항목이 많고 늘어날 수 있는 목록(부서 등)은 combo 로 고정해 두면 화면을 예측하기 쉽습니다.",
+            "use": "set-property",
+            "ref": "$aso",
+            "name": "controltype",
+            "value": "radio",
+            "pick": true
+        },
+        {
+            "title": "관심 분야 Dataset 추가",
+            "body": "AbstractSelectAny 에 보여 줄 목록입니다.",
+            "use": "add-object",
+            "tag": "Dataset",
+            "as": "dsI"
+        },
+        {
+            "title": "관심 분야 Dataset 이름 붙이기",
+            "use": "set-property",
+            "ref": "$dsI",
+            "name": "id",
+            "value": "dsInterest"
+        },
+        {
+            "title": "관심 분야 CD Column 추가",
+            "use": "grid-add",
+            "of": "$dsI",
+            "grid": "columns"
+        },
+        {
+            "title": "관심 분야 Column 이름 CD",
+            "use": "grid-set",
+            "of": "$dsI",
+            "grid": "columns",
+            "column": "id",
+            "value": "CD"
+        },
+        {
+            "title": "관심 분야 NM Column 추가",
+            "use": "grid-add",
+            "of": "$dsI",
+            "grid": "columns"
+        },
+        {
+            "title": "관심 분야 Column 이름 NM",
+            "use": "grid-set",
+            "of": "$dsI",
+            "grid": "columns",
+            "column": "id",
+            "value": "NM"
+        },
+        {
+            "title": "관심 분야 첫 Row 추가",
+            "use": "grid-add",
+            "of": "$dsI",
+            "grid": "rows"
+        },
+        {
+            "title": "CD 값 01",
+            "use": "grid-set",
+            "of": "$dsI",
+            "grid": "rows",
+            "column": "CD",
+            "value": "01"
+        },
+        {
+            "title": "NM 값 개발",
+            "use": "grid-set",
+            "of": "$dsI",
+            "grid": "rows",
+            "column": "NM",
+            "value": "개발"
+        },
+        {
+            "title": "관심 분야 둘째 Row 추가",
+            "use": "grid-add",
+            "of": "$dsI",
+            "grid": "rows"
+        },
+        {
+            "title": "CD 값 02",
+            "use": "grid-set",
+            "of": "$dsI",
+            "grid": "rows",
+            "column": "CD",
+            "value": "02"
+        },
+        {
+            "title": "NM 값 디자인",
+            "use": "grid-set",
+            "of": "$dsI",
+            "grid": "rows",
+            "column": "NM",
+            "value": "디자인"
+        },
+        {
+            "title": "AbstractSelectAny 그리기",
+            "use": "draw",
+            "tag": "AbstractSelectAny",
+            "as": "asa",
+            "left": 120,
+            "top": 60,
+            "width": 400,
+            "height": 90
+        },
+        {
+            "title": "AbstractSelectAny 이름 붙이기",
+            "use": "set-property",
+            "ref": "$asa",
+            "name": "id",
+            "value": "asaInterest"
+        },
+        {
+            "title": "AbstractSelectAny 에 목록 Dataset 연결",
+            "use": "set-property",
+            "ref": "$asa",
+            "name": "innerdataset",
+            "value": "$dsI",
+            "pick": true
+        },
+        {
+            "title": "AbstractSelectAny 의 codecolumn 정하기",
+            "use": "set-property",
+            "ref": "$asa",
+            "name": "codecolumn",
+            "value": "CD",
+            "pick": true
+        },
+        {
+            "title": "AbstractSelectAny 의 datacolumn 정하기",
+            "use": "set-property",
+            "ref": "$asa",
+            "name": "datacolumn",
+            "value": "NM",
+            "pick": true
+        },
+        {
+            "title": "저장 Button 그리기",
+            "use": "draw",
+            "tag": "Button",
+            "as": "btn",
+            "left": 120,
+            "top": 170,
+            "width": 100,
+            "height": 32
+        },
+        {
+            "title": "Button 글자 넣기",
+            "use": "set-property",
+            "ref": "$btn",
+            "name": "text",
+            "value": "저장"
+        },
+        {
+            "title": "Button 이름 붙이기",
+            "use": "set-property",
+            "ref": "$btn",
+            "name": "id",
+            "value": "btnSave"
+        },
+        {
+            "title": "onclick 함수 만들기",
+            "use": "add-event",
+            "ref": "$btn",
+            "name": "onclick",
+            "value": "btnSave_onclick"
+        },
+        {
+            "title": "고른 관심 분야 확인하기",
+            "body": "getSelectedCount() 로 고른 개수를 보고, 하나도 없으면 알립니다. 고른 값(value)은 trace 로 남깁니다.",
+            "check": {
+                "textHas": {
+                    "slice": 0,
+                    "code": "js",
+                    "text": "this.btnSave_onclick=function(obj:nexacro.Button,e:nexacro.ClickEventInfo){if(this.asaInterest.getSelectedCount()==0){this.alert(\"관심분야를하나이상고르세요.\");return;}trace(this.asaInterest.value);};"
+                }
+            },
+            "do": {
+                "textReplace": {
+                    "slice": 0,
+                    "anchor": "",
+                    "before": "",
+                    "after": "this.btnSave_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)\n{\n\tif (this.asaInterest.getSelectedCount() == 0)\n\t{\n\t\tthis.alert(\"관심 분야를 하나 이상 고르세요.\");\n\t\treturn;\n\t}\n\ttrace(this.asaInterest.value);\n};"
+                }
+            }
+        },
+        {
+            "title": "공통 이벤트와 주의할 점",
+            "body": "고른 항목이 바뀌기 전에는 canitemchange 가 불리고, false 를 돌려주면 바뀌지 않습니다(예: 승인된 건은 등급을 못 바꾸게). 바뀐 뒤에는 onitemchanged 가 불립니다. 내부 컨트롤 고유 속성(Combo 의 type, Radio 의 columncount 등)은 쓸 수 없고, XCSS 는 표시 컨트롤 기준으로 적용됩니다. SelectAny 의 value 구분자 형식은 매뉴얼로 확인해 서버 규약과 맞춥니다.",
+            "guide": {}
+        },
+        {
+            "title": "정리",
+            "body": "AbstractSelectOne·AbstractSelectAny 는 innerdataset·codecolumn·datacolumn 으로 목록을 연결합니다. controltype 을 auto 로 두면 크기에 맞춰 표시 컨트롤이 바뀌고, 꼭 필요하면 고정합니다. 선택값은 getSelectedCount 같은 공통 메소드와 이벤트로 다룹니다.",
+            "guide": {}
+        }
+    ]
+}
